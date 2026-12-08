@@ -7,7 +7,7 @@ services:
       - seccomp:unconfined
       - apparmor:unconfined
     ports:
-      - "2344:2342"
+      - "2342:2342"
     depends_on:
       - photo-db
 #    stop_grace_period: 10s
