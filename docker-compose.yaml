@@ -2,18 +2,19 @@ services:
 
   photoprism:
     image: photoprism/photoprism:latest
+    container_name: photoprism
     security_opt:
       - seccomp:unconfined
       - apparmor:unconfined
     ports:
       - "2344:2342"
     depends_on:
-      - mariadb
-    stop_grace_period: 10s
+      - photo-db
+#    stop_grace_period: 10s
     environment:
       PHOTOPRISM_INIT: "http"
-#      PHOTOPRISM_UID: ${UID:-1000}                         # user id, should match your host user id
-#      PHOTOPRISM_GID: ${GID:-1000}                         # group id
+      PHOTOPRISM_UID: 1000                                 # user id, should match your host user id
+      PHOTOPRISM_GID: 1000                                 # group id
       PHOTOPRISM_ADMIN_USER: "admin"                       # admin login username
       PHOTOPRISM_ADMIN_PASSWORD: "photoprism"              # initial admin password (8-72 characters)
       PHOTOPRISM_AUTH_MODE: "password"                     # authentication mode (public, password)
@@ -53,8 +54,9 @@ services:
       - "./storage:/photoprism/storage"
       - "./photos:/photoprism/originals"
       
-  mariadb:
+  photo-db:
     image: mariadb:latest
+    container_name: photo-db
 #    security_opt:
 #      - seccomp:unconfined
 #      - apparmor:unconfined
